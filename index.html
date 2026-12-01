@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Learnzy – Kindergarten Learning App</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Andika:wght@400;700&family=Grandstander:wght@500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=16">
+<script>
+  // shows any script error on the login box instead of failing silently
+  window.addEventListener('error', function (e) { var m = document.getElementById('msg'); if (m) m.textContent = '⚠️ ' + e.message; });
+</script>
+</head>
+<body>
+<div class="bg" aria-hidden="true"></div>
+<div id="top" hidden></div>
+
+<!-- FIRST PAGE: students must log in (or create an account) before anything else opens -->
+<section id="gate">
+  <div class="gatebox">
+    <div class="gkid">🧒</div>
+    <div class="logo">Learnzy</div>
+    <div class="tabs" role="tablist">
+      <button id="tabL" class="tab on" onclick="gateTab('login')">🔑 Log in</button>
+      <button id="tabR" class="tab" onclick="gateTab('register')">✨ Create account</button>
+    </div>
+    <p id="gtxt">Log in to see your stars and stickers!</p>
+    <input id="un" maxlength="12" placeholder="Username" autocomplete="username">
+    <div class="pwrow">
+      <input id="pw" type="password" maxlength="30" placeholder="Password" autocomplete="current-password">
+      <button id="eye" class="eye" type="button" onclick="showPw()" aria-label="Show password">👁</button>
+    </div>
+    <input id="code" type="password" placeholder="Teacher code (from your school)" hidden>
+    <div id="msg" class="msg" role="alert"></div>
+    <button id="goBtn" class="btn big go" onclick="gateGo()">🔑 Log in</button>
+    <button class="btn ghost" id="tBtn" onclick="gateTeacher()">👩‍🏫 Teacher</button>
+    <div class="pals"><span>🐻</span><span>🐰</span><span>🐥</span></div>
+  </div>
+</section>
+
+<main id="app" hidden></main>
+<div id="toast" role="status"></div>
+<div id="confetti"></div>
+<script src="script.js?v=15"></script>
+<script src="polish.js?v=17"></script>
+<script>
+  if (window.LS_VERSION !== 14) {
+    document.querySelector('.gatebox').insertAdjacentHTML('afterbegin',
+      '<div class="warn">⚠️ <b>script.js</b> is missing or old. Copy ALL the new files into your CAIIII folder, then press <b>Ctrl + F5</b>.</div>');
+  }
+</script>
+</body>
+</html>
